@@ -1,0 +1,110 @@
+[
+  {
+    "id": "hengchun-yueqin",
+    "region": "臺灣・屏東恆春",
+    "country": "臺灣",
+    "instrument": "月琴",
+    "category": "撥弦樂器",
+    "description": "月琴是臺灣傳統民謠常見的伴奏樂器，琴身通常呈圓形，演奏時以手指或撥片撥弦。",
+    "culture": "恆春民謠流傳於屏東恆春半島，常透過歌唱記錄生活、情感與地方故事。月琴是認識恆春民謠的重要入口。",
+    "geography": "位於臺灣南端的屏東縣恆春半島。",
+    "image": "",
+    "badge": "恆春民謠徽章"
+  },
+  {
+    "id": "indigenous-nose-flute",
+    "region": "臺灣・原住民族",
+    "country": "臺灣",
+    "instrument": "鼻笛",
+    "category": "吹奏樂器",
+    "description": "鼻笛是部分臺灣原住民族使用的傳統吹奏樂器，以鼻子送氣演奏。不同族群的形制與演奏文化有所差異。",
+    "culture": "鼻笛與族群生活、情感表達及文化傳承有關。介紹時應尊重不同族群各自的名稱、故事與使用脈絡。",
+    "geography": "臺灣原住民族分布於臺灣各地，包含山地、平原及東部、南部等區域。",
+    "image": "",
+    "badge": "臺灣原住民族文化徽章"
+  },
+  {
+    "id": "taiwan-beiguan",
+    "region": "臺灣・閩南",
+    "country": "臺灣",
+    "instrument": "北管",
+    "category": "傳統戲曲與器樂樂種",
+    "description": "北管是一種傳統音樂文化，常見嗩吶、鑼、鼓、弦樂等樂器合奏，不是單一樂器。",
+    "culture": "北管常出現在廟會、節慶、迎神及傳統戲曲活動中，音樂熱鬧、節奏鮮明。",
+    "geography": "臺灣各地皆有北管音樂活動與傳承團體。",
+    "image": "",
+    "badge": "北管文化徽章"
+  },
+  {
+    "id": "taiwan-hakka-bayin",
+    "region": "臺灣・客家",
+    "country": "臺灣",
+    "instrument": "八音",
+    "category": "傳統器樂合奏",
+    "description": "客家八音是傳統器樂合奏文化，常使用吹奏、拉弦、打擊等不同樂器組成樂隊。",
+    "culture": "客家八音常伴隨節慶、婚禮、祭典及地方生活，是客家文化的重要聲音。",
+    "geography": "客家八音在臺灣客家聚落皆有傳承，包含桃竹苗及南部客庄等地。",
+    "image": "",
+    "badge": "客家八音徽章"
+  },
+  {
+    "id": "okinawa-sanshin",
+    "region": "日本・沖繩",
+    "country": "日本",
+    "instrument": "三線（沖繩三味線）",
+    "category": "撥弦樂器",
+    "description": "沖繩三線是三弦撥弦樂器，琴身常以蛇皮或仿蛇皮材料覆面，使用撥子彈奏。",
+    "culture": "三線與琉球音樂、民謠及節慶文化密切相關。沖繩三線與日本本島常見的三味線有所不同。",
+    "geography": "沖繩位於日本西南方的琉球群島，介於九州與臺灣之間。",
+    "image": "",
+    "badge": "沖繩音樂徽章"
+  },
+  {
+    "id": "scotland-bagpipes",
+    "region": "蘇格蘭",
+    "country": "英國（蘇格蘭）",
+    "instrument": "風笛",
+    "category": "吹奏樂器",
+    "description": "蘇格蘭風笛利用氣袋儲存空氣，再透過吹管與音管發出持續而有特色的聲音。",
+    "culture": "風笛常與蘇格蘭傳統音樂、遊行、典禮及文化認同連結。",
+    "geography": "蘇格蘭位於大不列顛島北部，是英國的一部分。",
+    "image": "",
+    "badge": "蘇格蘭風笛徽章"
+  },
+  {
+    "id": "sweden-nyckelharpa",
+    "region": "瑞典",
+    "country": "瑞典",
+    "instrument": "尼古赫帕（Nyckelharpa）",
+    "category": "弓弦鍵控樂器",
+    "description": "尼古赫帕是瑞典傳統弓弦樂器，演奏者以弓拉弦，並按動琴身上的鍵來改變音高。",
+    "culture": "尼古赫帕是瑞典民間音樂的重要象徵之一，常用於舞曲及傳統音樂演出。",
+    "geography": "瑞典位於北歐斯堪地那維亞半島東部。",
+    "image": "",
+    "badge": "瑞典民謠徽章"
+  },
+  {
+    "id": "italy-mandolin",
+    "region": "義大利",
+    "country": "義大利",
+    "instrument": "曼陀鈴",
+    "category": "撥弦樂器",
+    "description": "曼陀鈴通常有梨形琴身及成對琴弦，以撥片彈奏，音色清亮。",
+    "culture": "曼陀鈴常見於義大利民間音樂，也常與合奏、歌唱及地方舞曲一起出現。",
+    "geography": "義大利位於歐洲南部，地形像一隻伸入地中海的靴子。",
+    "image": "",
+    "badge": "義大利曼陀鈴徽章"
+  },
+  {
+    "id": "mexico-guitar",
+    "region": "墨西哥",
+    "country": "墨西哥",
+    "instrument": "吉他",
+    "category": "撥弦樂器",
+    "description": "吉他是以手指或撥片撥弦的樂器。墨西哥不同地區的民間樂團會使用不同尺寸與種類的吉他。",
+    "culture": "吉他常出現在墨西哥民間音樂與合奏中，例如墨西哥流浪樂隊（Mariachi）會使用多種弦樂器。",
+    "geography": "墨西哥位於北美洲南部，北接美國，南接中美洲。",
+    "image": "",
+    "badge": "墨西哥音樂徽章"
+  }
+]

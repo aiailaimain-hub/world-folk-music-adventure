@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="給國小三年級學生的世界民謠樂器互動學習網站">
+  <meta name="theme-color" content="#163b68">
+  <title>世界民謠樂器探險隊</title>
+  <style>
+    :root{--navy:#173e68;--blue:#2877b8;--gold:#f2b544;--cream:#fff9ec;--ink:#24344a;--muted:#68778b;--line:#e6eaf0;--green:#27845d}
+    *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Noto Sans TC",sans-serif;background:#f4f8fc;color:var(--ink)}
+    button,input{font:inherit}button{cursor:pointer}.hero{background:linear-gradient(135deg,#173e68,#2877b8);color:white;padding:28px 20px 34px}
+    .wrap{max-width:1120px;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{font-weight:900;font-size:clamp(20px,4vw,30px)}
+    .tag{background:#ffffff20;border:1px solid #ffffff55;border-radius:999px;padding:7px 12px;font-size:13px}
+    .hero h1{font-size:clamp(28px,5vw,46px);margin:35px 0 8px}.hero p{max-width:680px;line-height:1.8;color:#e8f3ff;margin:0}
+    main{max-width:1120px;margin:-18px auto 40px;padding:0 18px}.panel{background:white;border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 8px 28px #1c47700c;margin-bottom:18px}
+    .login{display:grid;grid-template-columns:1fr 1fr auto;gap:12px;align-items:end}.field label{display:block;font-weight:700;font-size:14px;margin-bottom:7px}.field input{width:100%;border:1px solid #d7dfeb;border-radius:12px;padding:12px 13px;background:#fbfdff}
+    .btn{border:0;border-radius:12px;padding:12px 18px;background:var(--gold);color:#38280b;font-weight:800}.btn.secondary{background:#eaf2fb;color:var(--navy)}.btn:disabled{opacity:.5;cursor:not-allowed}
+    .section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:15px}.section-head h2{margin:0;font-size:23px}.muted{color:var(--muted);font-size:14px}
+    .map-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.place{border:1px solid var(--line);border-radius:16px;padding:16px;text-align:left;background:linear-gradient(145deg,#fff,#f7fbff);transition:.15s}
+    .place:hover{border-color:#8bb9e5;transform:translateY(-2px)}.place .emoji{font-size:28px}.place strong{display:block;margin:8px 0 3px}.place small{color:var(--muted)}
+    .content-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:18px}.instrument-card{background:var(--cream);border-radius:16px;padding:20px;min-height:240px}
+    .instrument-card h3{font-size:25px;margin:8px 0}.pill{display:inline-block;background:#fff0c9;color:#76510b;border-radius:999px;padding:5px 10px;font-size:12px;font-weight:800}
+    .story{line-height:1.85}.story h4{margin:14px 0 3px}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.step{border:1px solid var(--line);border-radius:14px;padding:14px}.step b{display:block;margin:5px 0}.quiz-options{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}.quiz-options button{border:1px solid #dce4ef;background:#fff;border-radius:12px;padding:12px;text-align:left}.quiz-options button:hover{background:#eef6ff}
+    .notice{padding:12px 14px;border-radius:12px;background:#eef7f1;color:#216344;margin-top:12px;min-height:44px}.footer{text-align:center;color:var(--muted);font-size:13px;padding:20px}
+    .hidden{display:none!important}.badge{display:inline-block;background:#fff4d8;border:1px solid #f3d58b;border-radius:999px;padding:6px 10px;margin:4px;font-size:13px}
+    @media(max-width:760px){.login{grid-template-columns:1fr}.map-grid{grid-template-columns:repeat(2,1fr)}.content-grid{grid-template-columns:1fr}.steps{grid-template-columns:1fr}.top{align-items:flex-start;flex-direction:column}}
+    @media(max-width:420px){.map-grid{grid-template-columns:1fr 1fr}.panel{padding:16px}}
+  </style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="top"><div class="brand">🌍 世界民謠樂器探險隊</div><div class="tag">三年級國際教育 × 世界音樂</div></div>
+    <h1>搭上音樂飛船，探索世界！</h1>
+    <p>認識不同地方的民謠樂器、文化故事與地理位置。完成探索任務，收集你的世界音樂徽章！</p>
+  </div>
+</header>
+<main>
+  <section class="panel" id="loginPanel">
+    <div class="section-head"><h2>🧑‍🚀 探險家登入</h2><span class="muted">班級代碼＋學生姓名</span></div>
+    <div class="login">
+      <div class="field"><label for="classCode">班級代碼</label><input id="classCode" placeholder="例如：301" maxlength="20"></div>
+      <div class="field"><label for="studentName">學生姓名</label><input id="studentName" placeholder="請輸入姓名" maxlength="30"></div>
+      <button class="btn" id="loginBtn">🚀 開始探險</button>
+    </div>
+    <p class="muted">目前為前端展示版。連接 Supabase 後，才會驗證教師建立的班級與學生名單，並將紀錄同步至雲端。</p>
+  </section>
+
+  <section class="panel hidden" id="welcomePanel">
+    <div class="section-head"><h2 id="welcomeTitle">歡迎探險家！</h2><button class="btn secondary" id="logoutBtn">切換使用者</button></div>
+    <p class="muted">選擇地圖上的地點，開始認識當地的民謠樂器。</p>
+    <div id="progressText" class="pill">已探索 0 / 9 個地區</div>
+    <div id="badges" style="margin-top:10px"></div>
+  </section>
+
+  <section class="panel">
+    <div class="section-head"><h2>🗺️ 世界民謠探索地圖</h2><span class="muted">點選地區開始探索</span></div>
+    <div class="map-grid" id="mapGrid">
+      <div class="muted">正在載入地圖資料…</div>
+    </div>
+  </section>
+
+  <section class="panel hidden" id="explorePanel">
+    <div class="section-head"><h2>🎵 樂器探索站</h2><button class="btn secondary" id="closeExplore">收起</button></div>
+    <div class="content-grid">
+      <div class="instrument-card">
+        <span class="pill" id="instrumentRegion"></span>
+        <div style="font-size:54px;margin-top:12px" id="instrumentEmoji">🎻</div>
+        <h3 id="instrumentName"></h3>
+        <div class="muted" id="instrumentCategory"></div>
+        <p class="story" id="instrumentDescription"></p>
+        <button class="btn" id="finishExplore">完成探索並領取徽章</button>
+      </div>
+      <div class="story">
+        <h3>📖 文化故事與地理位置</h3>
+        <h4>文化小故事</h4><p id="instrumentCulture"></p>
+        <h4>世界在哪裡？</h4><p id="instrumentGeography"></p>
+        <h4>小小探險任務</h4>
+        <ol><li>說出這項樂器的名稱。</li><li>找出它所在的國家或地區。</li><li>和同學分享你發現的文化特色。</li></ol>
+      </div>
+    </div>
+    <div class="panel" style="margin:18px 0 0;padding:16px;background:#f8fbff;box-shadow:none">
+      <h3 style="margin:0 0 8px">🧩 小小闖關：記住這項樂器</h3>
+      <div id="quizQuestion">請先選擇一個地區。</div>
+      <div class="quiz-options" id="quizOptions"></div>
+      <div class="notice" id="quizFeedback" aria-live="polite">選擇正確答案，完成這個小挑戰！</div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="section-head"><h2>🧭 三站學習旅程</h2><span class="muted">每個地區都能依序探索</span></div>
+    <div class="steps">
+      <div class="step"><div style="font-size:28px">🔎</div><b>第一站：樂器探索</b><span class="muted">看圖片、認識名稱、構造與演奏方式。</span></div>
+      <div class="step"><div style="font-size:28px">📚</div><b>第二站：文化故事</b><span class="muted">閱讀地理位置、節慶、生活與民謠故事。</span></div>
+      <div class="step"><div style="font-size:28px">🏆</div><b>第三站：音樂闖關</b><span class="muted">圖片辨識、國家配對、文化問答與拼圖。</span></div>
+    </div>
+  </section>
+  <div class="footer">世界民謠樂器探險隊｜教師可依課程需要補充圖片、音檔與故事內容。</div>
+</main>
+<script>
+const emojiById = {
+  "hengchun-yueqin":"🎸","indigenous-nose-flute":"🪈","taiwan-beiguan":"🥁",
+  "taiwan-hakka-bayin":"🎺","okinawa-sanshin":"🎶","scotland-bagpipes":"🎼",
+  "sweden-nyckelharpa":"🎻","italy-mandolin":"🪕","mexico-guitar":"🎸"
+};
+let instruments = [], current = null, learner = null;
+const $ = id => document.getElementById(id);
+const escapeHtml = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+async function init(){
+  try{
+    const res = await fetch("./data/instruments.json");
+    if(!res.ok) throw new Error("資料載入失敗");
+    instruments = await res.json();
+    renderMap();
+  }catch(e){ $("mapGrid").innerHTML = '<p class="muted">無法載入樂器資料，請確認 data/instruments.json 檔案存在。</p>'; }
+}
+function renderMap(){
+  $("mapGrid").innerHTML = instruments.map((item,i)=>`
+    <button class="place" data-id="${escapeHtml(item.id)}">
+      <span class="emoji">${emojiById[item.id]||"🎵"}</span>
+      <strong>${escapeHtml(item.region)}</strong><small>${escapeHtml(item.instrument)}</small>
+    </button>`).join("");
+  document.querySelectorAll(".place").forEach(btn=>btn.addEventListener("click",()=>openInstrument(btn.dataset.id)));
+}
+function loadProgress(){
+  if(!learner)return {};
+  try{return JSON.parse(localStorage.getItem("wfm-progress-"+learner.key)||"{}")}catch{return {}}
+}
+function saveProgress(p){localStorage.setItem("wfm-progress-"+learner.key,JSON.stringify(p));updateProgress()}
+function updateProgress(){
+  const p=loadProgress(), count=Object.keys(p).filter(k=>p[k].completed).length;
+  $("progressText").textContent=`已探索 ${count} / ${instruments.length} 個地區`;
+  $("badges").innerHTML=Object.keys(p).filter(k=>p[k].completed).map(k=>{
+    const item=instruments.find(x=>x.id===k);return item?`<span class="badge">🏅 ${escapeHtml(item.badge)}</span>`:"";
+  }).join("")||'<span class="muted">完成探索後，就能收藏第一枚徽章！</span>';
+}
+function login(){
+  const code=$("classCode").value.trim(), name=$("studentName").value.trim();
+  if(!code||!name){alert("請輸入班級代碼及學生姓名。");return}
+  learner={code,name,key:encodeURIComponent(code+"-"+name)};
+  $("loginPanel").classList.add("hidden");$("welcomePanel").classList.remove("hidden");
+  $("welcomeTitle").textContent=`歡迎回來，${name} 探險家！`;
+  updateProgress();
+}
+function openInstrument(id){
+  current=instruments.find(x=>x.id===id);if(!current)return;
+  $("explorePanel").classList.remove("hidden");
+  $("instrumentRegion").textContent=current.region;
+  $("instrumentEmoji").textContent=emojiById[id]||"🎵";
+  $("instrumentName").textContent=current.instrument;
+  $("instrumentCategory").textContent=current.category;
+  $("instrumentDescription").textContent=current.description;
+  $("instrumentCulture").textContent=current.culture;
+  $("instrumentGeography").textContent=current.geography;
+  $("quizQuestion").textContent=`哪一個是「${current.region}」介紹的代表項目？`;
+  const options=[current.instrument,...instruments.filter(x=>x.id!==id).sort(()=>Math.random()-.5).slice(0,3).map(x=>x.instrument)].sort(()=>Math.random()-.5);
+  $("quizOptions").innerHTML=options.map(o=>`<button type="button">${escapeHtml(o)}</button>`).join("");
+  $("quizOptions").querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{
+    const correct=b.textContent===current.instrument;
+    $("quizFeedback").textContent=correct?"答對了！太棒了！完成探索後可以領取徽章。":"再想一想！看看上方的樂器名稱，再試一次。";
+    $("quizFeedback").style.background=correct?"#eaf7ef":"#fff4e7";
+  }));
+  $("explorePanel").scrollIntoView({behavior:"smooth",block:"start"});
+}
+$("loginBtn").addEventListener("click",login);
+$("studentName").addEventListener("keydown",e=>{if(e.key==="Enter")login()});
+$("logoutBtn").addEventListener("click",()=>{learner=null;$("welcomePanel").classList.add("hidden");$("loginPanel").classList.remove("hidden");$("explorePanel").classList.add("hidden")});
+$("closeExplore").addEventListener("click",()=>$("explorePanel").classList.add("hidden"));
+$("finishExplore").addEventListener("click",()=>{
+  if(!learner){alert("請先輸入班級代碼及姓名。");return}
+  const p=loadProgress();p[current.id]={completed:true,completedAt:new Date().toISOString()};saveProgress(p);
+  $("quizFeedback").textContent=`恭喜完成「${current.region}」探索！已收藏：${current.badge}`;
+});
+init();
+</script>
+</body>
+</html>

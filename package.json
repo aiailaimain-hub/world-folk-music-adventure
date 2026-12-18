@@ -1,0 +1,10 @@
+{
+  "name": "world-folk-music-adventure",
+  "version": "1.0.0",
+  "private": true,
+  "description": "國小三年級世界民謠樂器互動學習網站",
+  "scripts": {
+    "start": "npx serve .",
+    "dev": "npx serve ."
+  }
+}
